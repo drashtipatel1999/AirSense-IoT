@@ -124,7 +124,7 @@ No physical sensors or microcontrollers are connected in the current version.
 
 &#x20;  ```bash
 
-&#x20;  git clone YOUR\_GITHUB\_REPOSITORY\_URL
+&#x20;  git clone https://github.com/drashtipatel1999/AirSense-IoT.git
 
 &#x20;  ```
 
