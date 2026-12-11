@@ -1,0 +1,1146 @@
+[
+    {
+        "id": "212029e70f7c5acc",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "12d17cc3f0d3256f",
+        "type": "mqtt-broker",
+        "name": "AirSense-Broker",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "3ad58160b235570a",
+        "type": "ui-base",
+        "name": "AirSense Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "d8197a6a1d8ba246",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "524eb8a260798490",
+        "type": "ui-page",
+        "name": "Live Sensor Monitoring",
+        "ui": "3ad58160b235570a",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "d8197a6a1d8ba246",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "4dd8d27498ce100c",
+        "type": "ui-group",
+        "name": "Live Sensor Monitoring",
+        "page": "524eb8a260798490",
+        "width": "12",
+        "height": "12",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "8f44a61ac8f16476",
+        "type": "mqtt in",
+        "z": "212029e70f7c5acc",
+        "name": "",
+        "topic": "airsense/room1/sensor",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "12d17cc3f0d3256f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 40,
+        "wires": [
+            [
+                "623a385c788a5ccc"
+            ]
+        ]
+    },
+    {
+        "id": "eb639b2df1ebb130",
+        "type": "debug",
+        "z": "212029e70f7c5acc",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "623a385c788a5ccc",
+        "type": "json",
+        "z": "212029e70f7c5acc",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 310,
+        "y": 40,
+        "wires": [
+            [
+                "49c3a6707d5226a4",
+                "ff60b18f9c1ce1c5",
+                "22c9437d82c6278a",
+                "f765100b2dbe9fb7"
+            ]
+        ]
+    },
+    {
+        "id": "49c3a6707d5226a4",
+        "type": "change",
+        "z": "212029e70f7c5acc",
+        "name": "temperature",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperature",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "temperature",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 490,
+        "y": 60,
+        "wires": [
+            [
+                "eb639b2df1ebb130",
+                "535d6b09c66d42d7",
+                "19f0075432af9143"
+            ]
+        ]
+    },
+    {
+        "id": "ff60b18f9c1ce1c5",
+        "type": "debug",
+        "z": "212029e70f7c5acc",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "22c9437d82c6278a",
+        "type": "change",
+        "z": "212029e70f7c5acc",
+        "name": "humidity",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.humidity",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "humidity",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 500,
+        "y": 120,
+        "wires": [
+            [
+                "2a3c480f03748c91",
+                "9520a65510e8a623",
+                "19f0075432af9143"
+            ]
+        ]
+    },
+    {
+        "id": "2a3c480f03748c91",
+        "type": "debug",
+        "z": "212029e70f7c5acc",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "f765100b2dbe9fb7",
+        "type": "change",
+        "z": "212029e70f7c5acc",
+        "name": "CO2",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.co2",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "co2",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 490,
+        "y": 180,
+        "wires": [
+            [
+                "4432754970f269d9",
+                "4afb33e4efae4f9d",
+                "ad66b991d37b3eb9",
+                "b2cfb2fbb4b9cf56",
+                "19f0075432af9143"
+            ]
+        ]
+    },
+    {
+        "id": "4432754970f269d9",
+        "type": "debug",
+        "z": "212029e70f7c5acc",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "535d6b09c66d42d7",
+        "type": "ui-gauge",
+        "z": "212029e70f7c5acc",
+        "name": "Temperature Card",
+        "group": "4dd8d27498ce100c",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Room Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "40",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 690,
+        "y": 20,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5e4c612174b609a7",
+        "type": "inject",
+        "z": "212029e70f7c5acc",
+        "name": "Automatic Sensor Simulator",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "3",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 720,
+        "wires": [
+            [
+                "b88a03e3d307b289",
+                "3e026386d0772029"
+            ]
+        ]
+    },
+    {
+        "id": "b88a03e3d307b289",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "AirSense Sensor Simulator",
+        "func": "if (flow.get(\"simulationEnabled\") === false) {\n    return null;\n}\n\nmsg.payload = {\n    temperature: Number((22 + Math.random() * 8).toFixed(1)),\n    humidity: Math.round(40 + Math.random() * 30),\n    co2: Math.round(400 + Math.random() * 600)\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 820,
+        "wires": [
+            [
+                "7c4229fb9808b736",
+                "721e03b49bc5591a"
+            ]
+        ]
+    },
+    {
+        "id": "7c4229fb9808b736",
+        "type": "mqtt out",
+        "z": "212029e70f7c5acc",
+        "name": "",
+        "topic": "airsense/room1/sensor",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "12d17cc3f0d3256f",
+        "x": 580,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "721e03b49bc5591a",
+        "type": "debug",
+        "z": "212029e70f7c5acc",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "9520a65510e8a623",
+        "type": "ui-gauge",
+        "z": "212029e70f7c5acc",
+        "name": "Humidity Card",
+        "group": "4dd8d27498ce100c",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Room Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "60",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "80",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 700,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4afb33e4efae4f9d",
+        "type": "ui-gauge",
+        "z": "212029e70f7c5acc",
+        "name": "CO2 Card",
+        "group": "4dd8d27498ce100c",
+        "order": 6,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Room CO₂",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ppm",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "800",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1200",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "2000",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 880,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ad66b991d37b3eb9",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Air Quality Status",
+        "func": "\nlet co2 = msg.payload;\n\nif (co2 < 800) {\n    msg.payload = \"GOOD\";\n} else if (co2 <= 1200) {\n    msg.payload = \"MODERATE\";\n} else {\n    msg.payload = \"POOR\";\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 240,
+        "wires": [
+            [
+                "a72b6e8dd45d8961"
+            ]
+        ]
+    },
+    {
+        "id": "b2cfb2fbb4b9cf56",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "CO2 Alert System",
+        "func": "\nlet co2 = msg.payload;\n\nif (co2 > 1200) {\n    msg.payload = \"WARNING: High CO2 Level!\";\n} else {\n    msg.payload = \"CO2 Level is Normal\";\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 870,
+        "y": 380,
+        "wires": [
+            [
+                "c99868dfbc9de8dc"
+            ]
+        ]
+    },
+    {
+        "id": "b46f2a93467949ac",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "header",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n    <div class=\"airsense-header\">\n        <div class=\"header-content\">\n            <div class=\"header-icon\">🌿</div>\n            <div>\n                <h1>AirSense</h1>\n                <p>Smart Room Monitoring System</p>\n            </div>\n        </div>\n        <div class=\"header-status\">\n            <span class=\"status-dot\"></span>\n            Simulation Active\n        </div>\n    </div>\n</template>\n\n<style>\n.airsense-header {\n    background: linear-gradient(120deg, #10243a, #174b65);\n    color: white;\n    padding: 22px 28px;\n    border-radius: 14px;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    flex-wrap: wrap;\n    gap: 15px;\n    box-shadow: 0 4px 14px rgba(0,0,0,0.15);\n}\n\n.header-content {\n    display: flex;\n    align-items: center;\n    gap: 16px;\n}\n\n.header-icon {\n    font-size: 38px;\n}\n\n.airsense-header h1 {\n    margin: 0;\n    font-size: 28px;\n    font-weight: 700;\n    color: white;\n}\n\n.airsense-header p {\n    margin: 5px 0 0;\n    color: #c8dce8;\n    font-size: 14px;\n}\n\n.header-status {\n    background: rgba(255,255,255,0.12);\n    padding: 9px 14px;\n    border-radius: 20px;\n    font-size: 13px;\n}\n\n.status-dot {\n    display: inline-block;\n    width: 9px;\n    height: 9px;\n    background: #4ade80;\n    border-radius: 50%;\n    margin-right: 7px;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 220,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a72b6e8dd45d8961",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "Air Quality",
+        "order": 7,
+        "width": "4",
+        "height": "2",
+        "head": "",
+        "format": "\n<template>\n  <div class=\"quality-card\">\n    <div class=\"quality-icon\">🌿</div>\n\n    <div class=\"quality-title\">AIR QUALITY</div>\n\n    <div class=\"quality-value\">{{ msg.payload }}</div>\n\n    <div class=\"quality-subtitle\">Current Air Quality</div>\n  </div>\n</template>\n\n<style>\n.quality-card {\n  width: 100%;\n  height: 100%;\n  min-height: 100px;\n  box-sizing: border-box;\n  padding: 12px;\n  border-radius: 12px;\n  text-align: center;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n  background: #e8f5e9;\n  color: #176b45;\n  border-left: 5px solid #22a06b;\n}\n\n.quality-icon {\n  font-size: 22px;\n  line-height: 1.3;\n}\n\n.quality-title {\n  font-size: 12px;\n  font-weight: bold;\n}\n\n.quality-value {\n  font-size: 16px;\n  font-weight: bold;\n  margin: 6px 0;\n}\n\n.quality-subtitle {\n  font-size: 10px;\n  line-height: 1.3;\n  white-space: normal;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1070,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3e026386d0772029",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Sensor Status & Timestamp",
+        "func": "msg.payload = {\n    status: \"ONLINE\",\n    lastUpdated: new Date().toLocaleString()\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 720,
+        "wires": [
+            [
+                "939e4b020416ab09"
+            ]
+        ]
+    },
+    {
+        "id": "939e4b020416ab09",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "Sensor Status Card",
+        "order": 8,
+        "width": "4",
+        "height": "2",
+        "head": "",
+        "format": "\n<template>\n  <div class=\"status-card\">\n    <div class=\"status-icon\">🟢</div>\n\n    <div class=\"status-title\">SENSOR STATUS</div>\n\n    <div class=\"status-value\">\n      {{ msg.payload.status }}\n    </div>\n\n    <div class=\"status-subtitle\">\n      Last Updated: {{ msg.payload.lastUpdated }}\n    </div>\n  </div>\n</template>\n\n<style>\n.status-card {\n  width: 100%;\n  height: 100%;\n  min-height: 100px;\n  box-sizing: border-box;\n  padding: 12px;\n  border-radius: 12px;\n  text-align: center;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n  background: #e8f5e9;\n  color: #176b45;\n  border-left: 5px solid #22a06b;\n}\n\n.status-icon {\n  font-size: 22px;\n  line-height: 1.3;\n}\n\n.status-title {\n  font-size: 12px;\n  font-weight: bold;\n}\n\n.status-value {\n  font-size: 16px;\n  font-weight: bold;\n  margin: 6px 0;\n}\n\n.status-subtitle {\n  font-size: 10px;\n  line-height: 1.3;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 970,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c99868dfbc9de8dc",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "CO2 Warning Card",
+        "order": 9,
+        "width": "4",
+        "height": "2",
+        "head": "",
+        "format": "\n<template>\n  <div\n    class=\"co2-card\"\n    :class=\"msg.payload.includes('WARNING') ? 'danger' : 'safe'\"\n  >\n    <div class=\"co2-icon\">\n      {{ msg.payload.includes('WARNING') ? '⚠️' : '✓' }}\n    </div>\n\n    <div class=\"co2-title\">CO₂ ALERT</div>\n\n    <div class=\"co2-value\">{{ msg.payload }}</div>\n\n    <div class=\"co2-subtitle\">Room Air Safety</div>\n  </div>\n</template>\n\n<style>\n.co2-card {\n  width: 100%;\n  height: 100%;\n  min-height: 100px;\n  box-sizing: border-box;\n  padding: 12px;\n  border-radius: 12px;\n  text-align: center;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  overflow: hidden;\n}\n\n.safe {\n  background: #e8f5e9;\n  color: #176b45;\n  border-left: 5px solid #22a06b;\n}\n\n.danger {\n  background: #ffebee;\n  color: #b71c1c;\n  border-left: 5px solid #e53935;\n}\n\n.co2-icon {\n  font-size: 22px;\n  line-height: 1.3;\n}\n\n.co2-title {\n  font-size: 12px;\n  font-weight: bold;\n}\n\n.co2-value {\n  font-size: 16px;\n  font-weight: bold;\n  margin: 6px 0;\n  overflow-wrap: anywhere;\n}\n\n.co2-subtitle {\n  font-size: 10px;\n  line-height: 1.3;\n  white-space: normal;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1090,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "19f0075432af9143",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Room Environment Summary",
+        "func": "let readings = context.get(\"readings\") || {};\n\nreadings[msg.topic] = msg.payload;\n\ncontext.set(\"readings\", readings);\n\nif (\n    readings.temperature !== undefined &&\n    readings.humidity !== undefined &&\n    readings.co2 !== undefined\n) {\n    msg.payload = {\n        temperature: readings.temperature,\n        humidity: readings.humidity,\n        co2: readings.co2\n    };\n\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 170,
+        "y": 240,
+        "wires": [
+            [
+                "9afc18bc17788a0a",
+                "2c6ea8efe9c2dca6",
+                "164a73f7ae6939e7",
+                "aa36e093165c8014",
+                "4f5c03c0f7d2b1a3",
+                "0b4488b45afb846c"
+            ]
+        ]
+    },
+    {
+        "id": "9afc18bc17788a0a",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "Room Environment Summary Card",
+        "order": 10,
+        "width": "0",
+        "height": "0",
+        "head": "",
+        "format": "\n<template>\n  <div class=\"summary-card\">\n    <div class=\"summary-heading\">ROOM ENVIRONMENT SUMMARY</div>\n\n    <div class=\"summary-grid\">\n      <div class=\"summary-item\">\n        <div class=\"summary-icon\">🌡️</div>\n        <div class=\"summary-label\">TEMPERATURE</div>\n        <div class=\"summary-value\">{{ msg.payload.temperature }} °C</div>\n      </div>\n\n      <div class=\"summary-item\">\n        <div class=\"summary-icon\">💧</div>\n        <div class=\"summary-label\">HUMIDITY</div>\n        <div class=\"summary-value\">{{ msg.payload.humidity }} %</div>\n      </div>\n\n      <div class=\"summary-item\">\n        <div class=\"summary-icon\">🌿</div>\n        <div class=\"summary-label\">CO₂ LEVEL</div>\n        <div class=\"summary-value\">{{ msg.payload.co2 }} ppm</div>\n      </div>\n    </div>\n  </div>\n</template>\n\n<style>\n.summary-card {\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n  padding: 18px;\n  border-radius: 12px;\n  background: #f1f5f9;\n  color: #173b55;\n  overflow: hidden;\n}\n\n.summary-heading {\n  font-size: 15px;\n  font-weight: bold;\n  text-align: center;\n  margin-bottom: 16px;\n}\n\n.summary-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 18px;\n}\n\n.summary-item {\n  background: white;\n  border-radius: 10px;\n  padding: 16px 8px;\n  text-align: center;\n  min-width: 0;\n  box-sizing: border-box;\n}\n\n.summary-icon {\n  font-size: 23px;\n}\n\n.summary-label {\n  font-size: 11px;\n  font-weight: bold;\n  margin: 6px 0;\n}\n\n.summary-value {\n  font-size: 18px;\n  font-weight: bold;\n  overflow-wrap: anywhere;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 500,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2c6ea8efe9c2dca6",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Sensor Data History",
+        "func": "let history = context.get(\"history\") || [];\n\nlet row = {\n    timestamp: new Date().toLocaleString(),\n    temperature: msg.payload.temperature,\n    humidity: msg.payload.humidity,\n    co2: msg.payload.co2\n};\n\nhistory.unshift(row);\n\nif (history.length > 10) {\n    history.pop();\n}\n\ncontext.set(\"history\", history);\n\nmsg.payload = history;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 180,
+        "y": 340,
+        "wires": [
+            [
+                "cb9b1e17f212fda6"
+            ]
+        ]
+    },
+    {
+        "id": "cb9b1e17f212fda6",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "Sensor History Table",
+        "order": 14,
+        "width": "0",
+        "height": "0",
+        "head": "",
+        "format": "<template>\n  <div class=\"history-card\">\n    <div class=\"history-heading\">SENSOR DATA HISTORY</div>\n    <div class=\"history-subtitle\">Latest 10 sensor readings</div>\n\n    <div class=\"table-wrapper\">\n      <table>\n        <thead>\n          <tr>\n            <th>Timestamp</th>\n            <th>Temperature</th>\n            <th>Humidity</th>\n            <th>CO₂</th>\n          </tr>\n        </thead>\n\n        <tbody>\n          <tr v-for=\"(item, index) in msg.payload\" :key=\"index\">\n            <td>{{ item.timestamp }}</td>\n            <td>{{ item.temperature }} °C</td>\n            <td>{{ item.humidity }} %</td>\n            <td>{{ item.co2 }} ppm</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </div>\n</template>\n\n<style>\n.history-card {\n  width: 100%;\n  box-sizing: border-box;\n  padding: 18px;\n  border-radius: 12px;\n  background: #f1f5f9;\n  color: #173b55;\n  overflow: hidden;\n}\n\n.history-heading {\n  font-size: 15px;\n  font-weight: bold;\n  text-align: center;\n}\n\n.history-subtitle {\n  font-size: 11px;\n  text-align: center;\n  margin: 6px 0 16px;\n  color: #64748b;\n}\n\n.table-wrapper {\n  width: 100%;\n  max-height: none;\n  overflow: visible;\n}\n\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  background: white;\n  font-size: 12px;\n}\n\nth {\n  background: #174b65;\n  color: white;\n  padding: 12px 8px;\n  text-align: center;\n}\n\ntd {\n  padding: 10px 8px;\n  text-align: center;\n  border-bottom: 1px solid #e2e8f0;\n  white-space: nowrap;\n}\n\ntbody tr:nth-child(even) {\n  background: #f8fafc;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 440,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "164a73f7ae6939e7",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Room Comfort Analyzer",
+        "func": "\nlet temperature = msg.payload.temperature;\nlet humidity = msg.payload.humidity;\n\nlet status;\n\nif (\n    temperature >= 20 &&\n    temperature <= 26 &&\n    humidity >= 40 &&\n    humidity <= 60\n) {\n    status = \"COMFORTABLE\";\n} \nelse if (\n    temperature >= 18 &&\n    temperature <= 28 &&\n    humidity >= 30 &&\n    humidity <= 70\n) {\n    status = \"LESS COMFORTABLE\";\n} \nelse {\n    status = \"UNCOMFORTABLE\";\n}\n\nmsg.payload = {\n    status: status,\n    temperature: temperature,\n    humidity: humidity\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 190,
+        "y": 400,
+        "wires": [
+            [
+                "c001fb1d8966c978"
+            ]
+        ]
+    },
+    {
+        "id": "c001fb1d8966c978",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "Room Comfort Card",
+        "order": 11,
+        "width": "4",
+        "height": "3",
+        "head": "",
+        "format": "\n<template>\n  <div\n    class=\"comfort-card\"\n    :class=\"{\n      comfortable: msg.payload.status === 'COMFORTABLE',\n      moderate: msg.payload.status === 'LESS COMFORTABLE',\n      uncomfortable: msg.payload.status === 'UNCOMFORTABLE'\n    }\"\n  >\n    <div class=\"comfort-icon\">\n      {{ msg.payload.status === 'COMFORTABLE' ? '😊' :\n         msg.payload.status === 'LESS COMFORTABLE' ? '😐' : '🥵' }}\n    </div>\n\n    <div class=\"comfort-title\">ROOM COMFORT STATUS</div>\n\n    <div class=\"comfort-value\">{{ msg.payload.status }}</div>\n\n    <div class=\"comfort-details\">\n      Temperature: {{ msg.payload.temperature }} °C\n      &nbsp; | &nbsp;\n      Humidity: {{ msg.payload.humidity }} %\n    </div>\n  </div>\n</template>\n\n<style>\n.comfort-card {\n  width: 100%;\n  height: 100%;\n  min-height: 100px;\n  box-sizing: border-box;\n  padding: 12px;\n  border-radius: 12px;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  text-align: center;\n  overflow: hidden;\n}\n\n.comfortable {\n  background: #e8f5e9;\n  color: #176b45;\n  border-left: 5px solid #22a06b;\n}\n\n.moderate {\n  background: #fff8e1;\n  color: #946200;\n  border-left: 5px solid #f9a825;\n}\n\n.uncomfortable {\n  background: #ffebee;\n  color: #b71c1c;\n  border-left: 5px solid #e53935;\n}\n\n.comfort-icon {\n  font-size: 22px;\n  line-height: 1.3;\n}\n\n.comfort-title {\n  font-size: 12px;\n  font-weight: bold;\n}\n\n.comfort-value {\n  font-size: 16px;\n  font-weight: bold;\n  margin: 6px 0;\n}\n\n.comfort-details {\n  font-size: 10px;\n  line-height: 1.4;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 460,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "aa36e093165c8014",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Ventilation Recommendation",
+        "func": "let co2 = msg.payload.co2;\nlet temperature = msg.payload.temperature;\n\nlet recommendation;\nlet status;\n\nif (co2 > 1200) {\n    recommendation = \"Open windows immediately\";\n    status = \"URGENT\";\n}\nelse if (co2 >= 800) {\n    recommendation = \"Ventilate the room\";\n    status = \"RECOMMENDED\";\n}\nelse {\n    recommendation = \"Air quality is good. No action needed\";\n    status = \"NORMAL\";\n}\n\nmsg.payload = {\n    recommendation: recommendation,\n    status: status,\n    co2: co2,\n    temperature: temperature\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 220,
+        "y": 460,
+        "wires": [
+            [
+                "41919c1e5c28a03a"
+            ]
+        ]
+    },
+    {
+        "id": "41919c1e5c28a03a",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "Ventilation Recommendation Card",
+        "order": 12,
+        "width": "4",
+        "height": "3",
+        "head": "",
+        "format": "\n<template>\n  <div\n    class=\"vent-card\"\n    :class=\"{\n      normal: msg.payload.status === 'NORMAL',\n      recommended: msg.payload.status === 'RECOMMENDED',\n      urgent: msg.payload.status === 'URGENT'\n    }\"\n  >\n    <div class=\"vent-icon\">\n      {{ msg.payload.status === 'NORMAL' ? '🌿' :\n         msg.payload.status === 'RECOMMENDED' ? '🪟' : '⚠️' }}\n    </div>\n\n    <div class=\"vent-title\">SMART VENTILATION</div>\n\n    <div class=\"vent-status\">{{ msg.payload.status }}</div>\n\n    <div class=\"vent-message\">\n      {{ msg.payload.recommendation }}\n    </div>\n\n    <div class=\"vent-details\">\n      CO₂: {{ msg.payload.co2 }} ppm\n      &nbsp; | &nbsp;\n      Temperature: {{ msg.payload.temperature }} °C\n    </div>\n  </div>\n</template>\n\n<style>\n.vent-card {\n  width: 100%;\n  height: 100%;\n  min-height: 100px;\n  box-sizing: border-box;\n  padding: 12px;\n  border-radius: 12px;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  text-align: center;\n  overflow: hidden;\n}\n\n.normal {\n  background: #e8f5e9;\n  color: #176b45;\n  border-left: 5px solid #22a06b;\n}\n\n.recommended {\n  background: #fff8e1;\n  color: #946200;\n  border-left: 5px solid #f9a825;\n}\n\n.urgent {\n  background: #ffebee;\n  color: #b71c1c;\n  border-left: 5px solid #e53935;\n}\n\n.vent-icon {\n  font-size: 22px;\n  line-height: 1.3;\n}\n\n.vent-title {\n  font-size: 12px;\n  font-weight: bold;\n}\n\n.vent-status {\n  font-size: 16px;\n  font-weight: bold;\n  margin: 6px 0;\n}\n\n.vent-message {\n  font-size: 12px;\n  font-weight: 600;\n  margin-bottom: 5px;\n}\n\n.vent-details {\n  font-size: 10px;\n  line-height: 1.4;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 560,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "41f1b60b4e6afefb",
+        "type": "ui-button",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "name": "Start Simulation Button",
+        "label": "START SIMULATION",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "play",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#174b65",
+        "textColor": "#FFFFFF",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 260,
+        "y": 540,
+        "wires": [
+            [
+                "037b38227df420c4"
+            ]
+        ]
+    },
+    {
+        "id": "037b38227df420c4",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Start Simulation",
+        "func": "flow.set(\"simulationEnabled\", true);\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: \"Simulation Started\"\n});\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "00f2dc987cc63d66",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Stop Simulation",
+        "func": "flow.set(\"simulationEnabled\", false);\n\nnode.status({\n    fill: \"red\",\n    shape: \"ring\",\n    text: \"Simulation Stopped\"\n});\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "063d0b6bb954c69f",
+        "type": "ui-button",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "name": "Stop Simulation Button",
+        "label": "STOP SIMULATION",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "stop",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#22a06b",
+        "textColor": "#FFFFFF",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 260,
+        "y": 600,
+        "wires": [
+            [
+                "00f2dc987cc63d66"
+            ]
+        ]
+    },
+    {
+        "id": "4f5c03c0f7d2b1a3",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Smart Room Insights",
+        "func": "let temperature = msg.payload.temperature;\nlet humidity = msg.payload.humidity;\nlet co2 = msg.payload.co2;\n\nlet insights = [];\n\nif (temperature > 26) {\n    insights.push(\"🌡️ Room temperature is high. Consider cooling the room.\");\n} else if (temperature < 20) {\n    insights.push(\"🌡️ Room temperature is low. Consider increasing warmth.\");\n} else {\n    insights.push(\"🌡️ Room temperature is within a comfortable range.\");\n}\n\nif (humidity > 60) {\n    insights.push(\"💧 Humidity is high. Better ventilation may help.\");\n} else if (humidity < 40) {\n    insights.push(\"💧 Humidity is low. The air may feel dry.\");\n} else {\n    insights.push(\"💧 Humidity is within a comfortable range.\");\n}\n\nif (co2 > 1200) {\n    insights.push(\"⚠️ CO₂ is very high. Open windows immediately.\");\n} else if (co2 >= 800) {\n    insights.push(\"🪟 CO₂ is elevated. Ventilate the room.\");\n} else {\n    insights.push(\"🌿 CO₂ level is good. No ventilation action is needed.\");\n}\n\nmsg.payload = {\n    heading: \"SMART ROOM INSIGHTS\",\n    insights: insights\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 540,
+        "wires": [
+            [
+                "036c4a50bc2263c1"
+            ]
+        ]
+    },
+    {
+        "id": "036c4a50bc2263c1",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "Smart Room Insights Card",
+        "order": 15,
+        "width": "12",
+        "height": "4",
+        "head": "",
+        "format": "\n<template>\n  <div class=\"insights-card\">\n    <div class=\"insights-heading\">\n      <span>💡</span>\n      SMART ROOM INSIGHTS\n    </div>\n\n    <div class=\"insights-list\">\n      <div\n        class=\"insight-item\"\n        v-for=\"(item, index) in msg.payload.insights\"\n        :key=\"index\"\n      >\n        {{ item }}\n      </div>\n    </div>\n\n    <div class=\"insights-footer\">\n      AI-style environmental analysis based on simulated sensor readings\n    </div>\n  </div>\n</template>\n\n<style>\n.insights-card {\n  width: 100%;\n  height: 100%;\n  box-sizing: border-box;\n  padding: 18px;\n  border-radius: 12px;\n  background: #f1f5f9;\n  color: #173b55;\n  overflow: hidden;\n}\n\n.insights-heading {\n  font-size: 15px;\n  font-weight: bold;\n  text-align: center;\n  margin-bottom: 14px;\n}\n\n.insights-list {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.insight-item {\n  background: white;\n  padding: 10px 12px;\n  border-radius: 8px;\n  font-size: 13px;\n  line-height: 1.5;\n  border-left: 4px solid #1683c4;\n}\n\n.insights-footer {\n  text-align: center;\n  font-size: 10px;\n  color: #64748b;\n  margin-top: 12px;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1120,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0b4488b45afb846c",
+        "type": "function",
+        "z": "212029e70f7c5acc",
+        "name": "Room Health Score",
+        "func": "\nlet temperature = msg.payload.temperature;\nlet humidity = msg.payload.humidity;\nlet co2 = msg.payload.co2;\n\n// Temperature Score\nlet tempScore = Math.max(0, 100 - Math.abs(temperature - 23) * 8);\n\n// Humidity Score\nlet humidityScore;\n\nif (humidity >= 40 && humidity <= 60) {\n    humidityScore = 100;\n} else {\n    humidityScore = Math.max(0, 100 - Math.min(\n        Math.abs(humidity - 50) - 10, 50\n    ) * 3);\n}\n\n// CO2 Score\nlet co2Score;\n\nif (co2 <= 600) {\n    co2Score = 100;\n} else if (co2 <= 1000) {\n    co2Score = 100 - ((co2 - 600) / 400) * 30;\n} else {\n    co2Score = Math.max(0, 70 - ((co2 - 1000) / 1000) * 70);\n}\n\nlet score = Math.round(\n    (tempScore + humidityScore + co2Score) / 3\n);\n\nlet condition;\n\nif (score >= 80) {\n    condition = \"EXCELLENT\";\n} else if (score >= 60) {\n    condition = \"GOOD\";\n} else if (score >= 40) {\n    condition = \"MODERATE\";\n} else {\n    condition = \"POOR\";\n}\n\nmsg.payload = {\n    score: score,\n    condition: condition,\n    temperature: temperature,\n    humidity: humidity,\n    co2: co2\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 600,
+        "wires": [
+            [
+                "425104a0226a4334"
+            ]
+        ]
+    },
+    {
+        "id": "425104a0226a4334",
+        "type": "ui-template",
+        "z": "212029e70f7c5acc",
+        "group": "4dd8d27498ce100c",
+        "page": "",
+        "ui": "",
+        "name": "Room Health Score Card",
+        "order": 13,
+        "width": "4",
+        "height": "3",
+        "head": "",
+        "format": "\n<template>\n  <div\n    class=\"health-card\"\n    :class=\"{\n      excellent: msg.payload.score >= 80,\n      good: msg.payload.score >= 60 && msg.payload.score < 80,\n      moderate: msg.payload.score >= 40 && msg.payload.score < 60,\n      poor: msg.payload.score < 40\n    }\"\n  >\n    <div class=\"health-icon\">💚</div>\n\n    <div class=\"health-title\">ROOM HEALTH SCORE</div>\n\n    <div class=\"health-value\">\n      {{ msg.payload.score }} / 100\n    </div>\n\n    <div class=\"health-status\">\n      {{ msg.payload.condition }}\n    </div>\n\n    <div class=\"health-subtitle\">\n      Overall Room Environment\n    </div>\n  </div>\n</template>\n\n<style>\n.health-card {\n  width: 100%;\n  height: 100%;\n  min-height: 100px;\n  box-sizing: border-box;\n  padding: 12px;\n  border-radius: 12px;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  text-align: center;\n  overflow: hidden;\n}\n\n.excellent {\n  background: #e8f5e9;\n  color: #176b45;\n  border-left: 5px solid #22a06b;\n}\n\n.good {\n  background: #e3f2fd;\n  color: #155e8b;\n  border-left: 5px solid #1683c4;\n}\n\n.moderate {\n  background: #fff8e1;\n  color: #946200;\n  border-left: 5px solid #f9a825;\n}\n\n.poor {\n  background: #ffebee;\n  color: #b71c1c;\n  border-left: 5px solid #e53935;\n}\n\n.health-icon {\n  font-size: 22px;\n  line-height: 1.3;\n}\n\n.health-title {\n  font-size: 12px;\n  font-weight: bold;\n}\n\n.health-value {\n  font-size: 16px;\n  font-weight: bold;\n  margin: 6px 0;\n}\n\n.health-status {\n  font-size: 12px;\n  font-weight: 600;\n}\n\n.health-subtitle {\n  font-size: 10px;\n  line-height: 1.4;\n  margin-top: 5px;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1050,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    }
+]

@@ -1,0 +1,13 @@
+
+{
+    "name": "airsense-iot",
+    "version": "1.0.0",
+    "description": "AirSense - Smart Room Monitoring System using Node-RED and MQTT",
+    "private": true,
+    "scripts": {
+        "start": "node-red --userDir . --port 1881"
+    },
+    "dependencies": {
+        "@flowfuse/node-red-dashboard": "~1.39.0"
+    }
+}
